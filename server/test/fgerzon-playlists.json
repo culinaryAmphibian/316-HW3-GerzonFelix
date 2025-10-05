@@ -1,0 +1,383 @@
+[
+    {
+        "name": "old",
+        "songs": [
+            {
+                "title": "Cry Me a River",
+                "artist": "Ella Fitzgerald",
+                "year": 1961,
+                "youTubeId": "2Gn9A-kdsRo"
+            },
+			{
+                "title": "These Foolish Things (Remind Me Of You)",
+                "artist": "Ella Fitzgerald",
+                "year": 1957,
+                "youTubeId": "aJZOUXtDCn0"
+            },
+			{
+                "title": "Cheek To Cheek",
+                "artist": "Ella Fitzgerald, Louis Armstrong",
+                "year": 1991,
+                "youTubeId": "20iOlPwz0J0"
+            },
+			{
+                "title": "Bewitched, Bothered, And Bewildered",
+                "artist": "Ella Fitzgerald",
+                "year": 1957,
+                "youTubeId": "UcZiYA06Ntk"
+            },
+			{
+                "title": "Summertime",
+                "artist": "Ella Fitzgerald",
+                "year": 1998,
+                "youTubeId": "VZRgiuAXRAs"
+            },
+			{
+                "title": "La Vie en Rose",
+                "artist": "Louis Armstrong",
+                "year": 1990,
+                "youTubeId": "9n-hyA2-FDg"
+            },
+			{
+                "title": "Let's Fall In Love",
+                "artist": "Ella Fitzgerald",
+                "year": 1958,
+                "youTubeId": "fF6x1ta9j1w"
+            },
+			{
+                "title": "[I Love You] For Sentimental Reasons",
+                "artist": "Nat King Cole",
+                "year": 1961,
+                "youTubeId": "uUnguqPxzNU"
+            },
+			{
+                "title": "Blue Moon",
+                "artist": "Billie Holiday",
+                "year": 1956,
+                "youTubeId": "HkplpL2P9YM"
+            },
+			{
+                "title": "Misty",
+                "artist": "Ella Fitzgerald",
+                "year": 1960,
+                "youTubeId": "wIMACAW-A0g"
+            },
+			{
+                "title": "Solitude",
+                "artist": "Billie Holiday",
+                "year": 1956,
+                "youTubeId": "cUuD8BUmvvU"
+            },
+			{
+                "title": "Almost Blue",
+                "artist": "Chet Baker",
+                "year": 1987,
+                "youTubeId": "z4PKzz81m5c"
+            },
+			{
+				"title": "The Way You Look Tonight",
+                "artist": "Frank Sinatra",
+                "year": 1964,
+                "youTubeId": "82_JCboW69U"
+            },
+			{
+				"title": "Unforgettable",
+				"artist": "Nat King Cole",
+				"year": 1954,
+				"youTubeId": "iF7kOq0peAU"
+			},
+			{
+                "title": "The Girl From Ipanema",
+                "artist": "Stan Getz",
+                "year": 1964,
+                "youTubeId": "N-TKOh0zsvU"
+            },
+			{
+                "title": "Dream A Little Dream Of Me",
+                "artist": "Ella Fitzgerald, Louis Armstrong",
+                "year": 1950,
+                "youTubeId": "OAVZuSoP8dk"
+            },
+			{
+                "title": "'Tis Autumn",
+                "artist": "Nat King Cole",
+                "year": 1993,
+                "youTubeId": "hph8xZTq2ZY"
+            },
+			{
+                "title": "I've Got a Crush on You",
+                "artist": "Ella Fitzgerald",
+                "year": 1950,
+                "youTubeId": "8WP1p3mUKDw"
+            },
+			{
+                "title": "Learnin' The Blues",
+                "artist": "Ella Fitzgerald, Louis Armstrong",
+                "year": 1957,
+                "youTubeId": "2Gn9A-kdsRo"
+            },
+			{
+                "title": "A Taste of Honey",
+                "artist": "Paul Desmond",
+                "year": 1965,
+                "youTubeId": "0gOX4W2PNGM"
+            }
+		]
+    },
+	{
+		"name": "fav",
+		"songs": [
+			{
+                "title": "Structure No. 3",
+                "artist": "BADBADNOTGOOD",
+                "year": 2016,
+                "youTubeId": "FzyUtZl8-lk"
+            },
+			{
+                "title": "Swingin' Spathiphyllums",
+                "artist": "Mort Garson",
+                "year": 2019,
+                "youTubeId": "C1yzxgNLChI"
+            },
+			{
+                "title": "Ready Set",
+                "artist": "Joey Valence, Brae",
+                "year": 2022,
+                "youTubeId": "C0RxenM_pr0"
+            },
+			{
+                "title": "Blondie",
+                "artist": "Current Joys",
+                "year": 2013,
+                "youTubeId": "Zm_GfzD80hQ"
+            },
+			{
+                "title": "Oye Como Va",
+                "artist": "Santana",
+                "year": 2017,
+                "youTubeId": "J7ATTjg7tpE"
+            },
+			{
+                "title": "Core",
+                "artist": "Bupin",
+                "year": 2024,
+                "youTubeId": "I2I5mP1uW00"
+            },
+			{
+                "title": "counting all the starfish",
+                "artist": "kitty",
+                "year": 2018,
+                "youTubeId": "RZ5-E3z_SRY"
+            },
+			{
+                "title": "Weak For Your Love",
+                "artist": "Three Sacred Souls",
+                "year": 2020,
+                "youTubeId": "e1QL2LzNhNc"
+            },
+			{
+                "title": "La Vida es Fria",
+                "artist": "Jason Joshua",
+                "year": 2023,
+                "youTubeId": "XhTi6aKua5w"
+            },
+			{
+                "title": "N Side",
+                "artist": "Steve Lacy",
+                "year": 2019,
+                "youTubeId": "udOf9cPnR1A"
+            },
+			{
+                "title": "All My Heart",
+                "artist": "The Helltones",
+                "year": 2023,
+                "youTubeId": "0_KkRrZwvaQ"
+            },
+			{
+                "title": "1 4 2",
+                "artist": "Inner Wave",
+                "year": 2014,
+                "youTubeId": "TCoTR_C2ru4"
+            },
+			{
+                "title": "Good as Gone",
+                "artist": "Boyo",
+                "year": 2017,
+                "youTubeId": "CMs_t6XWZgo"
+            },
+			{
+                "title": "Melt",
+                "artist": "The Neverminds",
+                "year": 2024,
+                "youTubeId": "AtsCE_qM5fo"
+            },
+			{
+                "title": "Blue Boy",
+                "artist": "Mac DeMarco",
+                "year": 204,
+                "youTubeId": "GXuIWm12S24"
+            },
+			{
+                "title": "Speed Racer",
+                "artist": "Her's",
+                "year": 2017,
+                "youTubeId": "-JfjuaZjVgs"
+            },
+			{
+                "title": "Birds Don't Sing",
+                "artist": "TV Girl",
+                "year": 2014,
+                "youTubeId": "OqhoRXGeMW4"
+            },
+			{
+                "title": "Jealous",
+                "artist": "Eyedress",
+                "year": 2020,
+                "youTubeId": "d0Jyvteqzrw"
+            },
+			{
+                "title": "Let 'Em Out",
+                "artist": "Persona 749",
+                "year": 2022,
+                "youTubeId": "Q7DTjUjeDe8"
+            },
+			{
+                "title": "Bud Lightyear",
+                "artist": "Don Luxe",
+                "year": 2020,
+                "youTubeId": "3OQ9VztZmp0"
+            }
+		]
+	}, 
+	{
+		"name": "unusual",
+		"songs": [
+			{
+                "title": "Karmacoma",
+                "artist": "Massive Attack",
+                "year": 1995,
+                "youTubeId": "Vi76bxT7K6U"
+            },
+			{
+                "title": "Virtual Insanity",
+                "artist": "Jamiroquai",
+                "year": 1996,
+                "youTubeId": "4JkIs37a2JE"
+            },
+			{
+                "title": "anybody can find love (except you.)",
+                "artist": "hkmori.",
+                "year": 2022,
+                "youTubeId": "h7I8FqXUKHo"
+            },
+			{
+                "title": "Pipo Pipo",
+                "artist": "Serani Poji",
+                "year": 2002,
+                "youTubeId": "iRvkMzy4Gcg"
+            },
+			{
+                "title": "Late Afternoon Drifting",
+                "artist": "The Caretaker",
+                "year": 2023,
+                "youTubeId": "pJc5SZTcFrw"
+            },
+			{
+                "title": "Wandering the Plains",
+                "artist": "3000m",
+                "year": 2019,
+                "youTubeId": "8cX0frOwA94"
+            },
+			{
+                "title": "Flamingo",
+                "artist": "Kero Kero Bonito",
+                "year": 2016,
+                "youTubeId": "Fqi3uMvSat0"
+            },
+			{
+                "title": "Chinggis khaanii Magtaal",
+                "artist": "Batzorig Vaanchig",
+                "year": 2014,
+                "youTubeId": "p_5yt5IX38I"
+            },
+			{
+                "title": "Cats on Mars",
+                "artist": "Yoko Kanno",
+                "year": 1998,
+                "youTubeId": "ZTVn6Mse_xQ"
+            },
+			{
+                "title": "The Wellerman",
+                "artist": "Unknown",
+                "year": 1860,
+                "youTubeId": "RFRGN3mC2Ww"
+            },
+			{
+                "title": "Free Bird",
+                "artist": "Lynyrd Skynyrd",
+                "year": 1974,
+                "youTubeId": "0LwcvjNJTuM"
+            },
+			{
+                "title": "Sh-Boom",
+                "artist": "The Chords",
+                "year": 1950,
+                "youTubeId": "ESLa421KQaM"
+            },
+			{
+                "title": "DK Rap Introduction",
+                "artist": "Grant Kirkhope",
+                "year": 1999,
+                "youTubeId": "npuuTBlEb1U"
+            },
+			{
+                "title": "リサフランク420 / 現代のコンピュー",
+                "artist": "Macintosh Plus",
+                "year": 2011,
+                "youTubeId": "aQkPcPqTq4M"
+            },
+			{
+                "title": "Mr. Blue Sky",
+                "artist": "ELO",
+                "year": 0,
+                "youTubeId": "wuJIqmha2Hk"
+            },
+			{
+                "title": "Funkytown",
+                "artist": "Lipps Inc.",
+                "year": 1979,
+                "youTubeId": "OAC4ItP0xWM"
+            },
+			{
+                "title": "Sanctuary Guardian",
+                "artist": "Keiichi Suzuki, Hirokazu Tanaka",
+                "year": 1994,
+                "youTubeId": "A_Gj-RJeeng"
+            },
+			{
+                "title": "#3",
+                "artist": "Aphex Twin",
+                "year": 1994,
+                "youTubeId": "75O11W5EZAU"
+            },
+			{
+                "title": "Giorgio by Moroder",
+                "artist": "Daft Punk",
+                "year": 2013,
+                "youTubeId": "zhl-Cs1-sG4"
+            },
+			{
+                "title": "If We Being Rëal",
+                "artist": "Yeat",
+                "year": 2024,
+                "youTubeId": "1xcvWmN0Pe4"
+            },
+			{
+                "title": "Sinfonia do Alto Ribeira",
+                "artist": "Hermeto Pascoal",
+                "year": 1985,
+                "youTubeId": "lZbfNtDCHdM"
+            }
+		]
+	}
+]
