@@ -1,10 +1,11 @@
 import { createContext, useState } from 'react'
 import {jsTPS} from "jstps"
-import requestSender from '../requests'
+import requestSender, { readPlaylistById } from '../requests'
 import CreateSong_Transaction from '../transactions/CreateSong_Transaction'
 import MoveSong_Transaction from '../transactions/MoveSong_Transaction'
 import RemoveSong_Transaction from '../transactions/RemoveSong_Transaction'
 import UpdateSong_Transaction from '../transactions/UpdateSong_Transaction'
+import UpdateList_Transaction from '../transactions/UpdateList_Transaction'
 export const GlobalStoreContext = createContext({});
 
 const CurrentModal = {
@@ -62,12 +63,12 @@ export const useGlobalStore = () => {
             // LIST UPDATE OF ITS NAME
             case GlobalStoreActionType.CHANGE_LIST_NAME: {
                 return setStore({
-                    currentModal : CurrentModal.NONE,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     idNamePairs: payload.idNamePairs,
                     currentList: payload.playlist,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -76,12 +77,11 @@ export const useGlobalStore = () => {
             // STOP EDITING THE CURRENT LIST
             case GlobalStoreActionType.CLOSE_CURRENT_LIST: {
                 return setStore({
-                    currentModal : CurrentModal.NONE,
-                    idNamePairs: store.idNamePairs,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     currentList: null,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -90,12 +90,11 @@ export const useGlobalStore = () => {
             // CREATE A NEW LIST
             case GlobalStoreActionType.CREATE_NEW_LIST: {                
                 return setStore({
-                    currentModal : CurrentModal.NONE,
-                    idNamePairs: store.idNamePairs,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     currentList: payload,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter + 1,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -104,12 +103,12 @@ export const useGlobalStore = () => {
             // GET ALL THE LISTS SO WE CAN PRESENT THEM
             case GlobalStoreActionType.LOAD_ID_NAME_PAIRS: {
                 return setStore({
-                    currentModal : CurrentModal.NONE,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     idNamePairs: payload,
                     currentList: null,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -118,12 +117,11 @@ export const useGlobalStore = () => {
             // PREPARE TO DELETE A LIST
             case GlobalStoreActionType.MARK_LIST_FOR_DELETION: {
                 return setStore({
-                    currentModal : CurrentModal.DELETE_LIST,
-                    idNamePairs: store.idNamePairs,
+					...store,
+                    currentModal: CurrentModal.DELETE_LIST,
                     currentList: null,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: payload.id,
                     listMarkedForDeletion: payload.playlist
@@ -132,12 +130,11 @@ export const useGlobalStore = () => {
             // UPDATE A LIST
             case GlobalStoreActionType.SET_CURRENT_LIST: {
                 return setStore({
-                    currentModal : CurrentModal.NONE,
-                    idNamePairs: store.idNamePairs,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     currentList: payload,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -146,12 +143,11 @@ export const useGlobalStore = () => {
             // START EDITING A LIST NAME
             case GlobalStoreActionType.SET_LIST_NAME_EDIT_ACTIVE: {
                 return setStore({
-                    currentModal : CurrentModal.NONE,
-                    idNamePairs: store.idNamePairs,
+					...store,
+                    currentModal: CurrentModal.NONE,
                     currentList: payload,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: true,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -160,12 +156,10 @@ export const useGlobalStore = () => {
             // 
             case GlobalStoreActionType.EDIT_SONG: {
                 return setStore({
-                    currentModal : CurrentModal.EDIT_SONG,
-                    idNamePairs: store.idNamePairs,
-                    currentList: store.currentList,
+					...store,
+                    currentModal: CurrentModal.EDIT_SONG,
                     currentSongIndex: payload.currentSongIndex,
                     currentSong: payload.currentSong,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -173,11 +167,9 @@ export const useGlobalStore = () => {
             }
             case GlobalStoreActionType.REMOVE_SONG: {
                 return setStore({
-                    idNamePairs: store.idNamePairs,
-                    currentList: store.currentList,
+					...store,
                     currentSongIndex: payload.currentSongIndex,
                     currentSong: payload.currentSong,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -185,12 +177,10 @@ export const useGlobalStore = () => {
             }
             case GlobalStoreActionType.HIDE_MODALS: {
                 return setStore({
+					...store,
                     currentModal : CurrentModal.NONE,
-                    idNamePairs: store.idNamePairs,
-                    currentList: store.currentList,
                     currentSongIndex: -1,
                     currentSong: null,
-                    newListCounter: store.newListCounter,
                     listNameActive: false,
                     listIdMarkedForDeletion: null,
                     listMarkedForDeletion: null
@@ -205,8 +195,14 @@ export const useGlobalStore = () => {
     // RESPONSE TO EVENTS INSIDE OUR COMPONENTS.
 
     // THIS FUNCTION PROCESSES CHANGING A LIST NAME
-    store.changeListName = function (id, newName) {
- 
+    store.changeListName = async function (id, newName) {
+		let listIndex = store.idNamePairs.findIndex(p => p._id === id);
+		let list = await requestSender.readPlaylistById(id);
+		let copy = store.idNamePairs;
+		copy[listIndex].name = newName;
+		let playlist = {...store.currentList, name: newName};
+		// 								index, 		newListData, 			type, 									reducerPayload, 				reverseReducerPayload
+		store.addUpdateListTransaction(listIndex, {...list, name: newName}, GlobalStoreActionType.CHANGE_LIST_NAME, {idNamePairs: copy, playlist}, store)
     }
 
     // THIS FUNCTION PROCESSES CLOSING THE CURRENTLY LOADED LIST
@@ -327,7 +323,7 @@ export const useGlobalStore = () => {
 
     // THIS FUNCTION CREATES A NEW SONG IN THE CURRENT LIST
     // USING THE PROVIDED DATA AND PUTS THIS SONG AT INDEX
-    store.createSong = function(index, song) {
+    store.createSong = function(index = store.currentList.songs.length, song) {
 
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
@@ -348,7 +344,16 @@ export const useGlobalStore = () => {
     store.addNewSong = () => {
 
     }
-    
+	// this function gets called from the transaction
+    store.updateList = (index, data, type, reducerPayload) => {
+		let listId = store.idNamePairs[index]._id;
+		async function asyncUpdate() {
+			const response = await requestSender.updatePlaylistById(listId, data)
+			if (!response.data.success) return console.error(response.error);
+			storeReducer({type, payload: reducerPayload})
+		}
+		asyncUpdate();
+	}
     // THIS FUNCDTION ADDS A CreateSong_Transaction TO THE TRANSACTION STACK
     store.addCreateSongTransaction = (index, title, artist, youTubeId) => {
         // ADD A SONG ITEM AND ITS NUMBER
@@ -380,6 +385,11 @@ export const useGlobalStore = () => {
         let transaction = new UpdateSong_Transaction(this, index, oldSongData, newSongData);        
         tps.processTransaction(transaction);
     }
+	store.addUpdateListTransaction = async function(index, newListData, type, reducerPayload, reverseReducerPayload) {
+		let oldListData = await readPlaylistById(store.idNamePairs[index]._id);
+        let transaction = new UpdateList_Transaction(this, index, oldListData, newListData, type, reducerPayload, reverseReducerPayload);        
+        tps.processTransaction(transaction);
+	}
     store.undo = function () {
         tps.undoTransaction();
     }
