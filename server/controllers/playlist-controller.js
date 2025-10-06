@@ -86,10 +86,29 @@ readPlaylistPairs = async (req, res) => {
         }
     }).catch(err => console.log(err))
 }
+updatePlaylistById = async ({body, params: {id}}, res) => {
+    console.log("updatePlaylist body: " + body);
+
+    if (!body) {
+        return res.status(400).json({
+            success: false,
+            error: 'You must provide a Playlist',
+        })
+    }
+	
+    console.log("playlist: " + JSON.stringify(body));
+	
+	await Playlist.findOneAndUpdate({_id: id}, body, (err) => res.status(400).json({ success: false, error: err }));
+}
+deletePlaylistById = async(req, res) => {
+
+}
 
 module.exports = {
     createPlaylist,
     readAllPlaylists,
     readPlaylistPairs,
     readPlaylistById,
+	updatePlaylistById,
+	deletePlaylistById,
 }

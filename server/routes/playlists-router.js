@@ -11,7 +11,8 @@ const router = express.Router()
 // FOR USE WITH PLAYLISTER NOW
 router.post('/playlist', PlaylistController.createPlaylist)
 router.get('/playlist/:id', PlaylistController.readPlaylistById)
+router.put('/playlist/:id', PlaylistController.updatePlaylistById)
+router.delete('/playlist/:id', PlaylistController.deletePlaylistById);
 router.get('/playlists', PlaylistController.readAllPlaylists)
 router.get('/playlistpairs', PlaylistController.readPlaylistPairs)
-
 module.exports = router
