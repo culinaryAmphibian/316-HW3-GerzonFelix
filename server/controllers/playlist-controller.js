@@ -87,7 +87,7 @@ readPlaylistPairs = async (req, res) => {
     }).catch(err => console.log(err))
 }
 updatePlaylistById = async ({body, params: {id}}, res) => {
-    console.log("updatePlaylist body: " + body);
+    console.log("updatePlaylist " + id);
 
     if (!body) {
         return res.status(400).json({
@@ -96,12 +96,24 @@ updatePlaylistById = async ({body, params: {id}}, res) => {
         })
     }
 	
-    console.log("playlist: " + JSON.stringify(body));
-	
-	await Playlist.findOneAndUpdate({_id: id}, body, (err) => res.status(400).json({ success: false, error: err }));
+    console.log("playlist: " + JSON.stringify(body.data.playlist));
+	await Playlist.updateOne({_id: id}, body.data.playlist, {useFindAndModify: true, new: true}, (err) => {
+		if (err) res.status(400).json({ success: false, error: err })
+		return res.status(200).json({ success: true })
+	});
 }
-deletePlaylistById = async(req, res) => {
-
+deletePlaylistById = async({params: {id}}, res) => {
+	console.log(`delete playlist ${id}`);
+	if (!id) {
+        return res.status(400).json({
+            success: false,
+            error: 'You must provide a Playlist',
+        })
+	}
+	await Playlist.findOneAndDelete({_id: id}, {useFindAndModify: true}, err => {
+		if (err) return res.status(400).json({ success: false, error: err })
+		return res.status(200).json({ success: true })
+	});
 }
 
 module.exports = {

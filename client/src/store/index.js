@@ -6,6 +6,7 @@ import MoveSong_Transaction from '../transactions/MoveSong_Transaction'
 import RemoveSong_Transaction from '../transactions/RemoveSong_Transaction'
 import UpdateSong_Transaction from '../transactions/UpdateSong_Transaction'
 import UpdateList_Transaction from '../transactions/UpdateList_Transaction'
+import DeleteListTransaction from '../transactions/DeleteList_Transaction'
 export const GlobalStoreContext = createContext({});
 
 const CurrentModal = {
@@ -33,7 +34,8 @@ export const GlobalStoreActionType = {
     SET_LIST_NAME_EDIT_ACTIVE: "SET_LIST_NAME_EDIT_ACTIVE",
     EDIT_SONG: "EDIT_SONG",
     REMOVE_SONG: "REMOVE_SONG",
-    HIDE_MODALS: "HIDE_MODALS"
+    HIDE_MODALS: "HIDE_MODALS",
+	DELETE_LIST: "DELETE_LIST" // mode not implemented
 }
 
 // WE'LL NEED THIS TO PROCESS TRANSACTIONS
@@ -196,6 +198,7 @@ export const useGlobalStore = () => {
 
     // THIS FUNCTION PROCESSES CHANGING A LIST NAME
     store.changeListName = async function (id, newName) {
+		if (newName.length <= 0) return;
 		let listIndex = store.idNamePairs.findIndex(p => p._id === id);
 		let list = await requestSender.readPlaylistById(id);
 		let copy = store.idNamePairs;
@@ -276,7 +279,13 @@ export const useGlobalStore = () => {
     }
     store.deleteMarkedList = function() {
         store.hideModals();
+		store.deleteListTransaction(store.listIdMarkedForDeletion);
     }
+	store.deleteList = async (id) => {
+		await requestSender.deletePlaylistById(id);
+		let newIdNamePairs = store.idNamePairs.filter(x => x._id != id);
+		storeReducer({type: GlobalStoreActionType.CHANGE_LIST_NAME, payload: {idNamePairs: newIdNamePairs}});
+	}
     // THIS FUNCTION SHOWS THE MODAL FOR PROMPTING THE USER
     // TO SEE IF THEY REALLY WANT TO DELETE THE LIST
 
@@ -389,6 +398,10 @@ export const useGlobalStore = () => {
 		let oldListData = await readPlaylistById(store.idNamePairs[index]._id);
         let transaction = new UpdateList_Transaction(this, index, oldListData, newListData, type, reducerPayload, reverseReducerPayload);        
         tps.processTransaction(transaction);
+	}
+	store.deleteListTransaction = async function(id) {
+		let transaction = new DeleteListTransaction(this, await readPlaylistById(id));
+		tps.processTransaction(transaction);
 	}
     store.undo = function () {
         tps.undoTransaction();

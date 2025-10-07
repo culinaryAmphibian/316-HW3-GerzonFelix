@@ -41,8 +41,7 @@ function PlaylistCard(props) {
 
     async function handleDeleteList(event) {
         event.stopPropagation();
-        let _id = event.target.id;
-        _id = ("" + _id).substring("delete-list-".length);
+        let _id = event.target.id.substring("delete-list-".length);
         store.markListForDeletion(_id);
     }
 
