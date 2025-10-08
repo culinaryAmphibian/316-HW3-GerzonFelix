@@ -333,13 +333,16 @@ export const useGlobalStore = () => {
 
     // THIS FUNCTION CREATES A NEW SONG IN THE CURRENT LIST
     // USING THE PROVIDED DATA AND PUTS THIS SONG AT INDEX
-    store.createSong = function(index = store.currentList.songs.length, song) {
-
+    store.createSong = async function(index, song) {
+		let copy = this.currentList
+		copy.songs.splice(index, 0, song)
+		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
     store.moveSong = async function(start, end) {
-		let copy = this.currentList;
+		let copy = this.currentList
 		// modify song array
 		copy.songs.splice(end, 0, copy.songs.splice(start, 1)[0])
 		// send request to server
@@ -350,16 +353,20 @@ export const useGlobalStore = () => {
     }
     // THIS FUNCTION REMOVES THE SONG AT THE index LOCATION
     // FROM THE CURRENT LIST
-    store.removeSong = function(index) {
-
+    store.removeSong = async function(index) {
+		let copy = this.currentList;
+		copy.songs.splice(index, 1);
+		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		if (!result.data.success) return
+		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy }})
     }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
     store.updateSong = function(index, songData) {
 
     }
     // THIS ADDS A BRAND NEW SONG
-    store.addNewSong = () => {
-
+    store.addNewSong = async() => {
+		store.addCreateSongTransaction(store.currentList.length, "???", "Unknown", 2000, "dQw4w9WgXcQ")
     }
 	// this function gets called from the transaction
     store.updateList = (index, data, type, reducerPayload) => {
@@ -372,13 +379,9 @@ export const useGlobalStore = () => {
 		asyncUpdate();
 	}
     // THIS FUNCDTION ADDS A CreateSong_Transaction TO THE TRANSACTION STACK
-    store.addCreateSongTransaction = (index, title, artist, youTubeId) => {
+    store.addCreateSongTransaction = (index, title, artist, year, youTubeId) => {
         // ADD A SONG ITEM AND ITS NUMBER
-        let song = {
-            title: title,
-            artist: artist,
-            youTubeId: youTubeId
-        };
+        let song = { title, artist, year, youTubeId };
         let transaction = new CreateSong_Transaction(store, index, song);
         tps.processTransaction(transaction);
     }    
