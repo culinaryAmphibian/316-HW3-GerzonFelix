@@ -95,8 +95,8 @@ updatePlaylistById = async ({body, params: {id}}, res) => {
             error: 'You must provide a Playlist',
         })
     }
-	
-    console.log("playlist: " + JSON.stringify(body.data.playlist));
+
+    // console.log("playlist: " + JSON.stringify(body.data.playlist));
 	await Playlist.updateOne({_id: id}, body.data.playlist, {useFindAndModify: true, new: true}, (err) => {
 		if (err) res.status(400).json({ success: false, error: err })
 		return res.status(200).json({ success: true })

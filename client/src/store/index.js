@@ -35,7 +35,8 @@ export const GlobalStoreActionType = {
     EDIT_SONG: "EDIT_SONG",
     REMOVE_SONG: "REMOVE_SONG",
     HIDE_MODALS: "HIDE_MODALS",
-	DELETE_LIST: "DELETE_LIST" // mode not implemented
+	DELETE_LIST: "DELETE_LIST", // mode not implemented
+	UPDATE_LIST: "CHANGE_LIST_NAME", // more not implemented
 }
 
 // WE'LL NEED THIS TO PROCESS TRANSACTIONS
@@ -337,8 +338,15 @@ export const useGlobalStore = () => {
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
     // start TO end AND ADJUSTS ALL OTHER ITEMS ACCORDINGLY
-    store.moveSong = function(start, end) {
-
+    store.moveSong = async function(start, end) {
+		let copy = this.currentList;
+		// modify song array
+		copy.songs.splice(end, 0, copy.songs.splice(start, 1)[0])
+		// send request to server
+		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		if (!result.data.success) return
+		// update context
+		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
     // THIS FUNCTION REMOVES THE SONG AT THE index LOCATION
     // FROM THE CURRENT LIST
