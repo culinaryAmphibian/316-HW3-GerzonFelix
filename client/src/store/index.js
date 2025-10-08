@@ -361,8 +361,12 @@ export const useGlobalStore = () => {
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy }})
     }
     // THIS FUNCTION UPDATES THE TEXT IN THE ITEM AT index TO text
-    store.updateSong = function(index, songData) {
-
+    store.updateSong = async function(index, songData) {
+		let copy = this.currentList
+		copy.songs.splice(index, 1, songData)
+		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		if (!result.data.success) return
+		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
     // THIS ADDS A BRAND NEW SONG
     store.addNewSong = async() => {
