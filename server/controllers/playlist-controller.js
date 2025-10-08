@@ -115,6 +115,32 @@ deletePlaylistById = async({params: {id}}, res) => {
 		return res.status(200).json({ success: true })
 	});
 }
+queryPlaylists = async({query}, res) => {
+	console.log(`find playlists that start with ${query.startsWith}`)
+	if (!query.startsWith) {
+        return res.status(400).json({
+            success: false,
+            error: 'You must provide a startsWith string',
+        })
+	}
+	Playlist.find({name: {$function: {
+		body: (playListName) => playListName.startsWith(query.startsWith),
+		args: ['$name'], lang: 'js'
+	}}}).toArrayResultCallback((err, playlists) => {
+		if (!result) return res.status(400).json({ success: false, error: err })
+		return res.status(200).json({ success: true, playlists })
+	})
+}
+querySongs = async({query}, res) => {
+	let filter = {}
+	if (query.title) filter.title = query.title
+	if (query.artist) filter.artist = query.artist
+	if (query.year) filter.year = query.year
+	Playlist.find(query).toArrayResultCallback((err, songs) => {
+		if (err) return res.status(400).json({ success: false, error: err })
+		return res.status(200).json({ success: true, songs })
+	})
+}
 
 module.exports = {
     createPlaylist,
@@ -123,4 +149,6 @@ module.exports = {
     readPlaylistById,
 	updatePlaylistById,
 	deletePlaylistById,
+	queryPlaylists,
+	querySongs
 }
