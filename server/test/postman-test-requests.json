@@ -260,12 +260,247 @@
 			]
 		},
 		{
+			"name": "Read Playlist",
+			"item": [
+				{
+					"name": "Read old (_id will be different each time it is created)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e71592e6279f50642fb630",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e71592e6279f50642fb630"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read fav (_id will be different each time it is created)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Read unusual (_id will be different each time it is created)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715e3e6279f50642fb65c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715e3e6279f50642fb65c"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Update Playlist",
-			"item": []
+			"item": [
+				{
+					"name": "Add Song to fav",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"fav\",\"songs\":[{\"title\":\"Ode To The Mets\",\"artist\":\"The Strokes\",\"year\":2020,\"youTubeId\":\"LNq4xox99HY\"},{\"title\":\"Structure No. 3\",\"artist\":\"BADBADNOTGOOD\",\"year\":2016,\"youTubeId\":\"FzyUtZl8-lk\"},{\"title\":\"Swingin' Spathiphyllums\",\"artist\":\"Mort Garson\",\"year\":2019,\"youTubeId\":\"C1yzxgNLChI\"},{\"title\":\"Ready Set\",\"artist\":\"Joey Valence, Brae\",\"year\":2022,\"youTubeId\":\"C0RxenM_pr0\"},{\"title\":\"Blondie\",\"artist\":\"Current Joys\",\"year\":2013,\"youTubeId\":\"Zm_GfzD80hQ\"},{\"title\":\"Oye Como Va\",\"artist\":\"Santana\",\"year\":2017,\"youTubeId\":\"J7ATTjg7tpE\"},{\"title\":\"Core\",\"artist\":\"Bupin\",\"year\":2024,\"youTubeId\":\"I2I5mP1uW00\"},{\"title\":\"counting all the starfish\",\"artist\":\"kitty\",\"year\":2018,\"youTubeId\":\"RZ5-E3z_SRY\"},{\"title\":\"Weak For Your Love\",\"artist\":\"Three Sacred Souls\",\"year\":2020,\"youTubeId\":\"e1QL2LzNhNc\"},{\"title\":\"La Vida es Fria\",\"artist\":\"Jason Joshua\",\"year\":2023,\"youTubeId\":\"XhTi6aKua5w\"},{\"title\":\"N Side\",\"artist\":\"Steve Lacy\",\"year\":2019,\"youTubeId\":\"udOf9cPnR1A\"},{\"title\":\"All My Heart\",\"artist\":\"The Helltones\",\"year\":2023,\"youTubeId\":\"0_KkRrZwvaQ\"},{\"title\":\"1 4 2\",\"artist\":\"Inner Wave\",\"year\":2014,\"youTubeId\":\"TCoTR_C2ru4\"},{\"title\":\"Good as Gone\",\"artist\":\"Boyo\",\"year\":2017,\"youTubeId\":\"CMs_t6XWZgo\"},{\"title\":\"Melt\",\"artist\":\"The Neverminds\",\"year\":2024,\"youTubeId\":\"AtsCE_qM5fo\"},{\"title\":\"Blue Boy\",\"artist\":\"Mac DeMarco\",\"year\":204,\"youTubeId\":\"GXuIWm12S24\"},{\"title\":\"Speed Racer\",\"artist\":\"Her's\",\"year\":2017,\"youTubeId\":\"-JfjuaZjVgs\"},{\"title\":\"Birds Don't Sing\",\"artist\":\"TV Girl\",\"year\":2014,\"youTubeId\":\"OqhoRXGeMW4\"},{\"title\":\"Jealous\",\"artist\":\"Eyedress\",\"year\":2020,\"youTubeId\":\"d0Jyvteqzrw\"},{\"title\":\"Let 'Em Out\",\"artist\":\"Persona 749\",\"year\":2022,\"youTubeId\":\"Q7DTjUjeDe8\"},{\"title\":\"Bud Lightyear\",\"artist\":\"Don Luxe\",\"year\":2020,\"youTubeId\":\"3OQ9VztZmp0\"}]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Changing name of fav",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"bav\",\"songs\":[{\"title\":\"Structure No. 3\",\"artist\":\"BADBADNOTGOOD\",\"year\":2016,\"youTubeId\":\"FzyUtZl8-lk\"},{\"title\":\"Swingin' Spathiphyllums\",\"artist\":\"Mort Garson\",\"year\":2019,\"youTubeId\":\"C1yzxgNLChI\"},{\"title\":\"Ready Set\",\"artist\":\"Joey Valence, Brae\",\"year\":2022,\"youTubeId\":\"C0RxenM_pr0\"},{\"title\":\"Blondie\",\"artist\":\"Current Joys\",\"year\":2013,\"youTubeId\":\"Zm_GfzD80hQ\"},{\"title\":\"Oye Como Va\",\"artist\":\"Santana\",\"year\":2017,\"youTubeId\":\"J7ATTjg7tpE\"},{\"title\":\"Core\",\"artist\":\"Bupin\",\"year\":2024,\"youTubeId\":\"I2I5mP1uW00\"},{\"title\":\"counting all the starfish\",\"artist\":\"kitty\",\"year\":2018,\"youTubeId\":\"RZ5-E3z_SRY\"},{\"title\":\"Weak For Your Love\",\"artist\":\"Three Sacred Souls\",\"year\":2020,\"youTubeId\":\"e1QL2LzNhNc\"},{\"title\":\"La Vida es Fria\",\"artist\":\"Jason Joshua\",\"year\":2023,\"youTubeId\":\"XhTi6aKua5w\"},{\"title\":\"N Side\",\"artist\":\"Steve Lacy\",\"year\":2019,\"youTubeId\":\"udOf9cPnR1A\"},{\"title\":\"All My Heart\",\"artist\":\"The Helltones\",\"year\":2023,\"youTubeId\":\"0_KkRrZwvaQ\"},{\"title\":\"1 4 2\",\"artist\":\"Inner Wave\",\"year\":2014,\"youTubeId\":\"TCoTR_C2ru4\"},{\"title\":\"Good as Gone\",\"artist\":\"Boyo\",\"year\":2017,\"youTubeId\":\"CMs_t6XWZgo\"},{\"title\":\"Melt\",\"artist\":\"The Neverminds\",\"year\":2024,\"youTubeId\":\"AtsCE_qM5fo\"},{\"title\":\"Blue Boy\",\"artist\":\"Mac DeMarco\",\"year\":204,\"youTubeId\":\"GXuIWm12S24\"},{\"title\":\"Speed Racer\",\"artist\":\"Her's\",\"year\":2017,\"youTubeId\":\"-JfjuaZjVgs\"},{\"title\":\"Birds Don't Sing\",\"artist\":\"TV Girl\",\"year\":2014,\"youTubeId\":\"OqhoRXGeMW4\"},{\"title\":\"Jealous\",\"artist\":\"Eyedress\",\"year\":2020,\"youTubeId\":\"d0Jyvteqzrw\"},{\"title\":\"Let 'Em Out\",\"artist\":\"Persona 749\",\"year\":2022,\"youTubeId\":\"Q7DTjUjeDe8\"},{\"title\":\"Bud Lightyear\",\"artist\":\"Don Luxe\",\"year\":2020,\"youTubeId\":\"3OQ9VztZmp0\"}]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Moving a song in fav",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"fav\",\"songs\":[{\"title\":\"Swingin' Spathiphyllums\",\"artist\":\"Mort Garson\",\"year\":2019,\"youTubeId\":\"C1yzxgNLChI\"},{\"title\":\"Ready Set\",\"artist\":\"Joey Valence, Brae\",\"year\":2022,\"youTubeId\":\"C0RxenM_pr0\"},{\"title\":\"Structure No. 3\",\"artist\":\"BADBADNOTGOOD\",\"year\":2016,\"youTubeId\":\"FzyUtZl8-lk\"},{\"title\":\"Blondie\",\"artist\":\"Current Joys\",\"year\":2013,\"youTubeId\":\"Zm_GfzD80hQ\"},{\"title\":\"Oye Como Va\",\"artist\":\"Santana\",\"year\":2017,\"youTubeId\":\"J7ATTjg7tpE\"},{\"title\":\"Core\",\"artist\":\"Bupin\",\"year\":2024,\"youTubeId\":\"I2I5mP1uW00\"},{\"title\":\"counting all the starfish\",\"artist\":\"kitty\",\"year\":2018,\"youTubeId\":\"RZ5-E3z_SRY\"},{\"title\":\"Weak For Your Love\",\"artist\":\"Three Sacred Souls\",\"year\":2020,\"youTubeId\":\"e1QL2LzNhNc\"},{\"title\":\"La Vida es Fria\",\"artist\":\"Jason Joshua\",\"year\":2023,\"youTubeId\":\"XhTi6aKua5w\"},{\"title\":\"N Side\",\"artist\":\"Steve Lacy\",\"year\":2019,\"youTubeId\":\"udOf9cPnR1A\"},{\"title\":\"All My Heart\",\"artist\":\"The Helltones\",\"year\":2023,\"youTubeId\":\"0_KkRrZwvaQ\"},{\"title\":\"1 4 2\",\"artist\":\"Inner Wave\",\"year\":2014,\"youTubeId\":\"TCoTR_C2ru4\"},{\"title\":\"Good as Gone\",\"artist\":\"Boyo\",\"year\":2017,\"youTubeId\":\"CMs_t6XWZgo\"},{\"title\":\"Melt\",\"artist\":\"The Neverminds\",\"year\":2024,\"youTubeId\":\"AtsCE_qM5fo\"},{\"title\":\"Blue Boy\",\"artist\":\"Mac DeMarco\",\"year\":204,\"youTubeId\":\"GXuIWm12S24\"},{\"title\":\"Speed Racer\",\"artist\":\"Her's\",\"year\":2017,\"youTubeId\":\"-JfjuaZjVgs\"},{\"title\":\"Birds Don't Sing\",\"artist\":\"TV Girl\",\"year\":2014,\"youTubeId\":\"OqhoRXGeMW4\"},{\"title\":\"Jealous\",\"artist\":\"Eyedress\",\"year\":2020,\"youTubeId\":\"d0Jyvteqzrw\"},{\"title\":\"Let 'Em Out\",\"artist\":\"Persona 749\",\"year\":2022,\"youTubeId\":\"Q7DTjUjeDe8\"},{\"title\":\"Bud Lightyear\",\"artist\":\"Don Luxe\",\"year\":2020,\"youTubeId\":\"3OQ9VztZmp0\"}]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editing a song in fav",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"fav\",\"songs\":[{\"title\":\"Structure No. 2\",\"artist\":\"BADBADNOTGOOD\",\"year\":2016,\"youTubeId\":\"FzyUtZl8-lk\"},{\"title\":\"Swingin' Spathiphyllums\",\"artist\":\"Mort Garson\",\"year\":2019,\"youTubeId\":\"C1yzxgNLChI\"},{\"title\":\"Ready Set\",\"artist\":\"Joey Valence, Brae\",\"year\":2022,\"youTubeId\":\"C0RxenM_pr0\"},{\"title\":\"Blondie\",\"artist\":\"Current Joys\",\"year\":2013,\"youTubeId\":\"Zm_GfzD80hQ\"},{\"title\":\"Oye Como Va\",\"artist\":\"Santana\",\"year\":2017,\"youTubeId\":\"J7ATTjg7tpE\"},{\"title\":\"Core\",\"artist\":\"Bupin\",\"year\":2024,\"youTubeId\":\"I2I5mP1uW00\"},{\"title\":\"counting all the starfish\",\"artist\":\"kitty\",\"year\":2018,\"youTubeId\":\"RZ5-E3z_SRY\"},{\"title\":\"Weak For Your Love\",\"artist\":\"Three Sacred Souls\",\"year\":2020,\"youTubeId\":\"e1QL2LzNhNc\"},{\"title\":\"La Vida es Fria\",\"artist\":\"Jason Joshua\",\"year\":2023,\"youTubeId\":\"XhTi6aKua5w\"},{\"title\":\"N Side\",\"artist\":\"Steve Lacy\",\"year\":2019,\"youTubeId\":\"udOf9cPnR1A\"},{\"title\":\"All My Heart\",\"artist\":\"The Helltones\",\"year\":2023,\"youTubeId\":\"0_KkRrZwvaQ\"},{\"title\":\"1 4 2\",\"artist\":\"Inner Wave\",\"year\":2014,\"youTubeId\":\"TCoTR_C2ru4\"},{\"title\":\"Good as Gone\",\"artist\":\"Boyo\",\"year\":2017,\"youTubeId\":\"CMs_t6XWZgo\"},{\"title\":\"Melt\",\"artist\":\"The Neverminds\",\"year\":2024,\"youTubeId\":\"AtsCE_qM5fo\"},{\"title\":\"Blue Boy\",\"artist\":\"Mac DeMarco\",\"year\":204,\"youTubeId\":\"GXuIWm12S24\"},{\"title\":\"Speed Racer\",\"artist\":\"Her's\",\"year\":2017,\"youTubeId\":\"-JfjuaZjVgs\"},{\"title\":\"Birds Don't Sing\",\"artist\":\"TV Girl\",\"year\":2014,\"youTubeId\":\"OqhoRXGeMW4\"},{\"title\":\"Jealous\",\"artist\":\"Eyedress\",\"year\":2020,\"youTubeId\":\"d0Jyvteqzrw\"},{\"title\":\"Let 'Em Out\",\"artist\":\"Persona 749\",\"year\":2022,\"youTubeId\":\"Q7DTjUjeDe8\"},{\"title\":\"Bud Lightyear\",\"artist\":\"Don Luxe\",\"year\":2020,\"youTubeId\":\"3OQ9VztZmp0\"}]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Removing a song in fav",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"fav\",\"songs\":[{\"title\":\"Swingin' Spathiphyllums\",\"artist\":\"Mort Garson\",\"year\":2019,\"youTubeId\":\"C1yzxgNLChI\"},{\"title\":\"Ready Set\",\"artist\":\"Joey Valence, Brae\",\"year\":2022,\"youTubeId\":\"C0RxenM_pr0\"},{\"title\":\"Blondie\",\"artist\":\"Current Joys\",\"year\":2013,\"youTubeId\":\"Zm_GfzD80hQ\"},{\"title\":\"Oye Como Va\",\"artist\":\"Santana\",\"year\":2017,\"youTubeId\":\"J7ATTjg7tpE\"},{\"title\":\"Core\",\"artist\":\"Bupin\",\"year\":2024,\"youTubeId\":\"I2I5mP1uW00\"},{\"title\":\"counting all the starfish\",\"artist\":\"kitty\",\"year\":2018,\"youTubeId\":\"RZ5-E3z_SRY\"},{\"title\":\"Weak For Your Love\",\"artist\":\"Three Sacred Souls\",\"year\":2020,\"youTubeId\":\"e1QL2LzNhNc\"},{\"title\":\"La Vida es Fria\",\"artist\":\"Jason Joshua\",\"year\":2023,\"youTubeId\":\"XhTi6aKua5w\"},{\"title\":\"N Side\",\"artist\":\"Steve Lacy\",\"year\":2019,\"youTubeId\":\"udOf9cPnR1A\"},{\"title\":\"All My Heart\",\"artist\":\"The Helltones\",\"year\":2023,\"youTubeId\":\"0_KkRrZwvaQ\"},{\"title\":\"1 4 2\",\"artist\":\"Inner Wave\",\"year\":2014,\"youTubeId\":\"TCoTR_C2ru4\"},{\"title\":\"Good as Gone\",\"artist\":\"Boyo\",\"year\":2017,\"youTubeId\":\"CMs_t6XWZgo\"},{\"title\":\"Melt\",\"artist\":\"The Neverminds\",\"year\":2024,\"youTubeId\":\"AtsCE_qM5fo\"},{\"title\":\"Blue Boy\",\"artist\":\"Mac DeMarco\",\"year\":204,\"youTubeId\":\"GXuIWm12S24\"},{\"title\":\"Speed Racer\",\"artist\":\"Her's\",\"year\":2017,\"youTubeId\":\"-JfjuaZjVgs\"},{\"title\":\"Birds Don't Sing\",\"artist\":\"TV Girl\",\"year\":2014,\"youTubeId\":\"OqhoRXGeMW4\"},{\"title\":\"Jealous\",\"artist\":\"Eyedress\",\"year\":2020,\"youTubeId\":\"d0Jyvteqzrw\"},{\"title\":\"Let 'Em Out\",\"artist\":\"Persona 749\",\"year\":2022,\"youTubeId\":\"Q7DTjUjeDe8\"},{\"title\":\"Bud Lightyear\",\"artist\":\"Don Luxe\",\"year\":2020,\"youTubeId\":\"3OQ9VztZmp0\"}]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715c7e6279f50642fb646",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"playlist",
+								"68e715c7e6279f50642fb646"
+							]
+						}
+					},
+					"response": []
+				}
+			]
 		},
 		{
 			"name": "Delete Playlist",
-			"item": []
+			"item": [
+				{
+					"name": "Delete Playlist Unusual",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist/68e715e3e6279f50642fb65c",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "4000",
+							"path": ["api", "playlist", "68e715e3e6279f50642fb65c"]
+						}
+					},
+					"response": []
+				}
+			]
 		},
 		{
 			"name": "Read Playlist Pairs",
@@ -294,7 +529,37 @@
 		},
 		{
 			"name": "Query Playlists",
-			"item": []
+			"item": [
+				{
+					"name": "Get playlists that start with D",
+					"request": {
+						"method": "OPTIONS",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/playlist?startsWith=D",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "4000",
+							"path": ["api", "playlist"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get songs made in 1969",
+					"request": {
+						"method": "OPTIONS",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/songs?year=1980",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "4000",
+							"path": ["api", "songs"]
+						}
+					}
+				}
+			]
 		}
 	]
 }
