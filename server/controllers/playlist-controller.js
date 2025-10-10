@@ -96,8 +96,7 @@ updatePlaylistById = async ({body, params: {id}}, res) => {
         })
     }
 
-    // console.log("playlist: " + JSON.stringify(body.data.playlist));
-	await Playlist.updateOne({_id: id}, body.data.playlist, {useFindAndModify: true, new: true}, (err) => {
+	await Playlist.updateOne({_id: id}, body, {useFindAndModify: true, new: true}, (err) => {
 		if (err) res.status(400).json({ success: false, error: err })
 		return res.status(200).json({ success: true })
 	});
@@ -123,21 +122,29 @@ queryPlaylists = async({query}, res) => {
             error: 'You must provide a startsWith string',
         })
 	}
-	Playlist.find({name: {$function: {
-		body: (playListName) => playListName.startsWith(query.startsWith),
-		args: ['$name'], lang: 'js'
-	}}}).toArrayResultCallback((err, playlists) => {
-		if (!result) return res.status(400).json({ success: false, error: err })
-		return res.status(200).json({ success: true, playlists })
+	Playlist.find({}, (err, playlists) => {
+		if (err) return res.status(400).json({ success: false, error: err })
+		let lists = []
+		for (const list of playlists)
+			if (list.name.startsWith(query.startsWith) && !lists.includes(list))
+				lists.push(list)
+		return res.status(200).json({ success: true, playlists: lists })
 	})
 }
 querySongs = async({query}, res) => {
-	let filter = {}
-	if (query.title) filter.title = query.title
-	if (query.artist) filter.artist = query.artist
-	if (query.year) filter.year = query.year
-	Playlist.find(query).toArrayResultCallback((err, songs) => {
+	if (query.year !== null) query.year = parseInt(query.year)
+	Playlist.find({}, (err, lists) => {
 		if (err) return res.status(400).json({ success: false, error: err })
+		let songs = []
+		for (const list of lists)
+			for (const song of list.songs) {
+				if ((query.title === undefined || song.title === query.title) &&
+					(query.artist === undefined || song.artist === query.artist) &&
+					(query.year === undefined || song.year === query.year) &&
+					(query.youTubeId === undefined || song.youTubeId === query.youTubeId) &&
+					(!songs.includes(song)))
+						songs.push(song)
+			}
 		return res.status(200).json({ success: true, songs })
 	})
 }

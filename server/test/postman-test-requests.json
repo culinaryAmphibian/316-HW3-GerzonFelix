@@ -260,7 +260,7 @@
 			]
 		},
 		{
-			"name": "Read Playlist",
+			"name": "Read Playlist 2",
 			"item": [
 				{
 					"name": "Read old (_id will be different each time it is created)",
@@ -533,7 +533,7 @@
 				{
 					"name": "Get playlists that start with D",
 					"request": {
-						"method": "OPTIONS",
+						"method": "GET",
 						"header": [],
 						"url": {
 							"raw": "http://localhost:4000/api/playlist?startsWith=D",
@@ -548,7 +548,7 @@
 				{
 					"name": "Get songs made in 1969",
 					"request": {
-						"method": "OPTIONS",
+						"method": "GET",
 						"header": [],
 						"url": {
 							"raw": "http://localhost:4000/api/songs?year=1980",

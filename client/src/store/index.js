@@ -9,7 +9,7 @@ import UpdateList_Transaction from '../transactions/UpdateList_Transaction'
 import DeleteListTransaction from '../transactions/DeleteList_Transaction'
 export const GlobalStoreContext = createContext({});
 
-const CurrentModal = {
+export const CurrentModal = {
     NONE : "NONE",
     DELETE_LIST : "DELETE_LIST",
     EDIT_SONG : "EDIT_SONG"
@@ -336,7 +336,7 @@ export const useGlobalStore = () => {
     store.createSong = async function(index, song) {
 		let copy = this.currentList
 		copy.songs.splice(index, 0, song)
-		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		let result = await requestSender.updatePlaylistById(store.currentList._id, copy)
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
@@ -346,7 +346,7 @@ export const useGlobalStore = () => {
 		// modify song array
 		copy.songs.splice(end, 0, copy.songs.splice(start, 1)[0])
 		// send request to server
-		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		let result = await requestSender.updatePlaylistById(store.currentList._id, copy)
 		if (!result.data.success) return
 		// update context
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
@@ -356,7 +356,7 @@ export const useGlobalStore = () => {
     store.removeSong = async function(index) {
 		let copy = this.currentList;
 		copy.songs.splice(index, 1);
-		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		let result = await requestSender.updatePlaylistById(store.currentList._id, copy)
 		if (!result.data.success) return
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy }})
     }
@@ -364,7 +364,7 @@ export const useGlobalStore = () => {
     store.updateSong = async function(index, songData) {
 		let copy = this.currentList
 		copy.songs.splice(index, 1, songData)
-		let result = await requestSender.updatePlaylistById(store.currentList._id, {data: {playlist: copy}})
+		let result = await requestSender.updatePlaylistById(store.currentList._id, copy)
 		if (!result.data.success) return
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
@@ -440,5 +440,5 @@ export const useGlobalStore = () => {
     }
 
     // THIS GIVES OUR STORE AND ITS REDUCER TO ANY COMPONENT THAT NEEDS IT
-    return { store, storeReducer };
+    return { store, storeReducer, CurrentModal };
 }
