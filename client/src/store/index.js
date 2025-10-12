@@ -284,7 +284,7 @@ export const useGlobalStore = () => {
     }
 	store.deleteList = async (id) => {
 		await requestSender.deletePlaylistById(id);
-		let newIdNamePairs = store.idNamePairs.filter(x => x._id != id);
+		let newIdNamePairs = store.idNamePairs.filter(x => x._id !== id);
 		storeReducer({type: GlobalStoreActionType.CHANGE_LIST_NAME, payload: {idNamePairs: newIdNamePairs}});
 	}
     // THIS FUNCTION SHOWS THE MODAL FOR PROMPTING THE USER
@@ -336,7 +336,7 @@ export const useGlobalStore = () => {
     store.createSong = async function(index, song) {
 		let copy = this.currentList
 		copy.songs.splice(index, 0, song)
-		let result = await requestSender.updatePlaylistById(store.currentList._id, copy)
+		await requestSender.updatePlaylistById(store.currentList._id, copy)
 		storeReducer({type: GlobalStoreActionType.UPDATE_LIST, payload: {idNamePairs: store.idNamePairs, playlist: copy}})
     }
     // THIS FUNCTION MOVES A SONG IN THE CURRENT LIST FROM
@@ -401,11 +401,8 @@ export const useGlobalStore = () => {
     }
     store.addUpdateSongTransaction = function (index, newSongData) {
         let song = store.currentList.songs[index];
-        let oldSongData = {
-            title: song.title,
-            artist: song.artist,
-            youTubeId: song.youTubeId
-        };
+        let oldSongData = song;
+		newSongData.year = parseInt(newSongData.year);
         let transaction = new UpdateSong_Transaction(this, index, oldSongData, newSongData);        
         tps.processTransaction(transaction);
     }
